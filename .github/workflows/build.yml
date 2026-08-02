@@ -9,10 +9,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
 
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5
       with:
         python-version: '3.10'
 
@@ -22,12 +22,13 @@ jobs:
         sudo apt install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5 ncurses-dev libstdc++6 libglu1-mesa-dev
 
     - name: Build with Buildozer
-      uses: pytba/buildozer-action@v0.1
+      uses: ArtemSBulgakov/buildozer-action@v1
       with:
-        filename: buildozer.spec
+        command: buildozer -v android debug
+        buildozer_version: master
 
     - name: Upload APK
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: package
         path: bin/*.apk
